@@ -1,0 +1,173 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            },
+            {}
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1Bn2y_tYp4jEjR3WD1MajxSzq4p14rLNVGt31OnKa_08",
+          "mode": "list",
+          "cachedResultName": "Leave Request Form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Bn2y_tYp4jEjR3WD1MajxSzq4p14rLNVGt31OnKa_08/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 233792072,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Bn2y_tYp4jEjR3WD1MajxSzq4p14rLNVGt31OnKa_08/edit#gid=233792072"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "acd801e6-6b4a-4cf0-9ca9-7ac93318966e",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "zx8q47FbTx3cyOC3",
+          "name": "Google Sheets Trigger OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ab057646-a5a1-4425-b177-ae15b753de39",
+              "leftValue": "={{$json[\"status\"]}}",
+              "rightValue": "Approved",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "c47e8610-8760-45a9-b48c-bcf9934aa9f8",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"email id\"]}}",
+        "subject": "Leave Approved",
+        "message": "=Hello {{$json[\"name\"]}},\n\nYour OD request has been APPROVED.\n\nThank you.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        -96
+      ],
+      "id": "0d30f239-9d0f-4d28-8e2d-03d68d760530",
+      "name": "Send a message",
+      "webhookId": "6c0f84fa-e0e5-44b3-96a0-874510933b22",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Sw9uKDERar6zLKEJ",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$json[\"email id\"]}}",
+        "subject": "Leave Rejected",
+        "message": "=Hello {{$json[\"name\"]}},\n\nYour OD request has been REJECTED.\n\nPlease contact your department.\n\nThank you.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        432,
+        96
+      ],
+      "id": "7d016c15-31c6-45c0-8aa2-bdc3d5e65247",
+      "name": "Send a message1",
+      "webhookId": "b9d5cc36-99b9-45da-93ae-c64d817d3296",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Sw9uKDERar6zLKEJ",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "15e4e10b-f12c-42d0-855a-e49a8790df22",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "065ae6570344f85655c2be1bf58b2b69663c766adfa59e7cd1908f957a5d68e3"
+  },
+  "nodeGroups": [],
+  "id": "QYyC8tkxQiMhHhI6",
+  "tags": []
+}
